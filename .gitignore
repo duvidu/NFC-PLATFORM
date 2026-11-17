@@ -147,3 +147,26 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+
+
+# =====================================
+# NFC PLATFORM BACKEND
+# =====================================
+
+# Backend dependencies and builds
+backend/node_modules/
+backend/dist/
+
+# Backend environment variables
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Backend uploads
+backend/uploads/
+
+# AI development tools
+backend/.agents/
+backend/.claude/
+backend/.windsurf/
