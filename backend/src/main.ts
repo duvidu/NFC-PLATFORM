@@ -8,24 +8,53 @@ import { join } from 'path';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  // ==========================================
+  // STATIC FILE UPLOADS
+  // ==========================================
 
   app.use(
     '/uploads',
     express.static(join(process.cwd(), 'uploads')),
   );
 
-  // API prefix
+  // ==========================================
+  // API PREFIX
+  // ==========================================
+
   app.setGlobalPrefix('api');
 
+  // ==========================================
+  // CORS CONFIGURATION
+  // ==========================================
 
+  const allowedOrigins = (
+    process.env.FRONTEND_URL || 'http://localhost:3000'
+  )
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
 
-  // Frontend communication
   app.enableCors({
-    origin: 'http://localhost:3000',
+    origin: allowedOrigins,
     credentials: true,
+    methods: [
+      'GET',
+      'POST',
+      'PUT',
+      'PATCH',
+      'DELETE',
+      'OPTIONS',
+    ],
+    allowedHeaders: [
+      'Content-Type',
+      'Authorization',
+    ],
   });
 
-  // Global request validation
+  // ==========================================
+  // GLOBAL VALIDATION
+  // ==========================================
+
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -34,11 +63,22 @@ async function bootstrap() {
     }),
   );
 
-  const port = process.env.PORT ?? 3001;
+  // ==========================================
+  // SERVER PORT
+  // ==========================================
 
-  await app.listen(port);
+  const port = Number(process.env.PORT || 3001);
 
-  console.log(`Backend running: http://localhost:${port}/api`);
+  await app.listen(port, '0.0.0.0');
+
+  console.log('====================================');
+  console.log('NFC PLATFORM BACKEND STARTED');
+  console.log(`Port: ${port}`);
+  console.log('API Prefix: /api');
+  console.log(
+    `Allowed Origins: ${allowedOrigins.join(', ')}`,
+  );
+  console.log('====================================');
 }
 
 bootstrap();
