@@ -8,8 +8,8 @@ import {
 import { ConfigService } from '@nestjs/config';
 import * as bcrypt from 'bcrypt';
 
-import { PrismaService } from '../prisma/prisma.service';
-import { AdminSetupDto } from './dto/admin-setup.dto';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { AdminSetupDto } from './dto/admin-setup.dto.js';
 
 @Injectable()
 export class AdminSetupService {

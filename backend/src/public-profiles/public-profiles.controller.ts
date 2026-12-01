@@ -1,5 +1,5 @@
 import { Controller, Get, Param } from '@nestjs/common';
-import { PublicProfilesService } from './public-profiles.service';
+import { PublicProfilesService } from './public-profiles.service.js';
 
 @Controller('public-profiles')
 export class PublicProfilesController {

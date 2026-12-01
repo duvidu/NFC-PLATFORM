@@ -5,8 +5,8 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 
-import { PrismaService } from '../prisma/prisma.service';
-import { UpdateMyProfileDto } from './dto/update-my-profile.dto';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { UpdateMyProfileDto } from './dto/update-my-profile.dto.js';
 
 interface MyProfileImages {
   coverImageUrl?: string;

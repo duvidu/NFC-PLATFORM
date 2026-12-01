@@ -16,13 +16,13 @@ import { mkdirSync } from 'fs';
 import { join } from 'path';
 import { randomUUID } from 'crypto';
 
-import { CustomerPortalService } from './customer-portal.service';
-import { UpdateMyProfileDto } from './dto/update-my-profile.dto';
+import { CustomerPortalService } from './customer-portal.service.js';
+import { UpdateMyProfileDto } from './dto/update-my-profile.dto.js';
 
-import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
-import { RolesGuard } from '../auth/guards/roles.guard';
-import { Roles } from '../auth/decorators/roles.decorator';
-import { CurrentUser } from '../auth/decorators/current-user.decorator';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { RolesGuard } from '../auth/guards/roles.guard.js';
+import { Roles } from '../auth/decorators/roles.decorator.js';
+import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 
 const uploadDirectory = join(
   process.cwd(),

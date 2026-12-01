@@ -10,8 +10,8 @@ import {
   ValidationPipe,
 } from '@nestjs/common';
 
-import { AdminSetupService } from './admin-setup.service';
-import { AdminSetupDto } from './dto/admin-setup.dto';
+import { AdminSetupService } from './admin-setup.service.js';
+import { AdminSetupDto } from './dto/admin-setup.dto.js';
 
 @Controller('auth/setup')
 export class AdminSetupController {

@@ -10,24 +10,24 @@ import {
   UseGuards,
 } from '@nestjs/common';
 
-import { AuthService } from './auth.service';
+import { AuthService } from './auth.service.js';
 
-import { LoginDto } from './dto/login.dto';
-import { ChangePasswordDto } from './dto/change-password.dto';
-import { VerifyTwoFactorDto } from './dto/verify-2fa.dto';
-import { SendLoginOtpDto } from './dto/send-login-otp.dto';
-import { TotpSetupDto } from './dto/totp-setup.dto';
-import { VerifyCodeDto } from './dto/verify-code.dto';
-import { DisableTwoFactorDto } from './dto/disable-2fa.dto';
+import { LoginDto } from './dto/login.dto.js';
+import { ChangePasswordDto } from './dto/change-password.dto.js';
+import { VerifyTwoFactorDto } from './dto/verify-2fa.dto.js';
+import { SendLoginOtpDto } from './dto/send-login-otp.dto.js';
+import { TotpSetupDto } from './dto/totp-setup.dto.js';
+import { VerifyCodeDto } from './dto/verify-code.dto.js';
+import { DisableTwoFactorDto } from './dto/disable-2fa.dto.js';
 
-import { JwtAuthGuard } from './guards/jwt-auth.guard';
-import { RolesGuard } from './guards/roles.guard';
+import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
+import { RolesGuard } from './guards/roles.guard.js';
 
-import { CurrentUser } from './decorators/current-user.decorator';
-import { Roles } from './decorators/roles.decorator';
+import { CurrentUser } from './decorators/current-user.decorator.js';
+import { Roles } from './decorators/roles.decorator.js';
 
-import { ForgotPasswordDto } from './dto/forgot-password.dto';
-import { ResetPasswordDto } from './dto/reset-password.dto';
+import { ForgotPasswordDto } from './dto/forgot-password.dto.js';
+import { ResetPasswordDto } from './dto/reset-password.dto.js';
 
 import {
   ValidationPipe,

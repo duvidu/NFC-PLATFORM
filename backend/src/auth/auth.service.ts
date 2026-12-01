@@ -22,12 +22,12 @@ import {
 
 import * as QRCode from 'qrcode';
 
-import { PrismaService } from '../prisma/prisma.service';
-import { LoginDto } from './dto/login.dto';
-import { ChangePasswordDto } from './dto/change-password.dto';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { LoginDto } from './dto/login.dto.js';
+import { ChangePasswordDto } from './dto/change-password.dto.js';
 
-import { CryptoService } from './crypto.service';
-import { EmailOtpService } from './email-otp.service';
+import { CryptoService } from './crypto.service.js';
+import { EmailOtpService } from './email-otp.service.js';
 
 @Injectable()
 export class AuthService {
