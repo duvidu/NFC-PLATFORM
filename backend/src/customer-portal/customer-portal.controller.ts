@@ -24,10 +24,11 @@ import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 
-const uploadDirectory = join(
-  process.cwd(),
-  'uploads',
-);
+const isVercel = process.env.VERCEL === '1';
+
+const uploadDirectory = isVercel
+  ? '/tmp/uploads'
+  : join(process.cwd(), 'uploads');
 
 mkdirSync(uploadDirectory, { recursive: true });
 
