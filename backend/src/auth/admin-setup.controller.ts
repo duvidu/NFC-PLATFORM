@@ -35,3 +35,4 @@ export class AdminSetupController {
     return this.adminSetupService.createFirstAdmin(dto, setupKey);
   }
 }
+//hi
