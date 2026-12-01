@@ -4,17 +4,31 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
 import * as express from 'express';
 import { join } from 'path';
+import { mkdirSync } from 'fs';
+
+// ==========================================
+// APPLICATION BOOTSTRAP
+// ==========================================
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   // ==========================================
   // STATIC FILE UPLOADS
+  // Vercel: Temporary storage (/tmp/uploads)
+  // Local: Permanent local uploads directory
   // ==========================================
+
+  const uploadDirectory =
+    process.env.VERCEL === '1'
+      ? '/tmp/uploads'
+      : join(process.cwd(), 'uploads');
+
+  mkdirSync(uploadDirectory, { recursive: true });
 
   app.use(
     '/uploads',
-    express.static(join(process.cwd(), 'uploads')),
+    express.static(uploadDirectory),
   );
 
   // ==========================================
@@ -71,14 +85,23 @@ async function bootstrap() {
 
   await app.listen(port, '0.0.0.0');
 
+  // ==========================================
+  // STARTUP INFORMATION
+  // ==========================================
+
   console.log('====================================');
   console.log('NFC PLATFORM BACKEND STARTED');
   console.log(`Port: ${port}`);
   console.log('API Prefix: /api');
+  console.log(`Upload Directory: ${uploadDirectory}`);
   console.log(
     `Allowed Origins: ${allowedOrigins.join(', ')}`,
   );
   console.log('====================================');
 }
+
+// ==========================================
+// START APPLICATION
+// ==========================================
 
 bootstrap();

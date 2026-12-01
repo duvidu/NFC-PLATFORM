@@ -29,7 +29,11 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 
-const uploadDirectory = join(process.cwd(), 'uploads');
+const isVercel = process.env.VERCEL === '1';
+
+const uploadDirectory = isVercel
+  ? '/tmp/uploads'
+  : join(process.cwd(), 'uploads');
 
 mkdirSync(uploadDirectory, { recursive: true });
 
