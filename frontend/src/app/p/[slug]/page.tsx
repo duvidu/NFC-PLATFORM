@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -58,6 +57,39 @@ const socialIcons: Record<string, React.ElementType> = {
   tiktok: FaTiktok,
 };
 
+// ==========================================
+// FULL-SCREEN BACKGROUND VIDEO
+// IMPORTANT: Keep this outside PublicProfilePage
+// ==========================================
+
+function BackgroundVideo() {
+  return (
+    <>
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+        className="fixed inset-0 z-0 h-full w-full object-cover pointer-events-none"
+      >
+        <source
+          src="/videos/profile-bg.mp4"
+          type="video/mp4"
+        />
+      </video>
+
+      {/* Dark overlay */}
+      <div className="fixed inset-0 z-[1] bg-black/30 pointer-events-none" />
+    </>
+  );
+}
+
+// ==========================================
+// PUBLIC PROFILE PAGE
+// ==========================================
+
 export default function PublicProfilePage() {
   const params = useParams();
   const slug = params.slug as string;
@@ -68,9 +100,17 @@ export default function PublicProfilePage() {
   const [publicUrl, setPublicUrl] = useState("");
   const [copied, setCopied] = useState(false);
 
+  // ==========================================
+  // PUBLIC URL
+  // ==========================================
+
   useEffect(() => {
     setPublicUrl(window.location.href);
   }, []);
+
+  // ==========================================
+  // LOAD PROFILE
+  // ==========================================
 
   useEffect(() => {
     async function loadProfile() {
@@ -97,6 +137,7 @@ export default function PublicProfilePage() {
           ...data,
           socialLinks: data.socialLinks || [],
         });
+
       } catch (err) {
         setError(
           err instanceof Error
@@ -111,6 +152,10 @@ export default function PublicProfilePage() {
     if (slug) loadProfile();
   }, [slug]);
 
+  // ==========================================
+  // IMAGE URL
+  // ==========================================
+
   const imageUrl = (url: string | null) => {
     if (!url) return "";
 
@@ -119,12 +164,26 @@ export default function PublicProfilePage() {
       : `${BACKEND_URL}${url}`;
   };
 
+  // ==========================================
+  // WEBSITE URL
+  // ==========================================
+
   const normalizedWebsite = (url: string) =>
-    /^https?:\/\//i.test(url) ? url : `https://${url}`;
+    /^https?:\/\//i.test(url)
+      ? url
+      : `https://${url}`;
+
+  // ==========================================
+  // QR CODE
+  // ==========================================
 
   const qrUrl = publicUrl
     ? `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=${encodeURIComponent(publicUrl)}`
     : "";
+
+  // ==========================================
+  // SAVE CONTACT
+  // ==========================================
 
   function saveContact() {
     if (!profile) return;
@@ -162,6 +221,10 @@ export default function PublicProfilePage() {
     URL.revokeObjectURL(url);
   }
 
+  // ==========================================
+  // SHARE PROFILE
+  // ==========================================
+
   async function shareProfile() {
     if (!profile || !publicUrl) return;
 
@@ -190,35 +253,99 @@ export default function PublicProfilePage() {
     }
   }
 
+  // ==========================================
+  // LOADING
+  // ==========================================
+
   if (loading) {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-gray-100">
-        <p className="text-gray-500">Loading profile...</p>
+      <main className="relative isolate min-h-screen flex items-center justify-center overflow-hidden bg-slate-950">
+
+        <BackgroundVideo />
+
+        <p className="relative z-10 text-white">
+          Loading profile...
+        </p>
+
       </main>
     );
   }
 
+  // ==========================================
+  // PROFILE NOT AVAILABLE
+  // ==========================================
+
   if (error || !profile) {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-gray-100 p-5">
-        <div className="bg-white rounded-3xl p-8 text-center max-w-sm">
+      <main className="relative isolate min-h-screen flex items-center justify-center overflow-hidden bg-slate-950 p-5">
+
+        <BackgroundVideo />
+
+        <div className="relative z-10 bg-white rounded-3xl p-8 text-center max-w-sm">
+
           <h1 className="text-2xl font-bold text-gray-900">
             Profile Unavailable
           </h1>
-          <p className="text-gray-500 mt-3">{error}</p>
+
+          <p className="text-gray-500 mt-3">
+            {error}
+          </p>
+
         </div>
       </main>
     );
   }
 
+  // ==========================================
+  // MAIN PUBLIC PROFILE
+  // ==========================================
+
   return (
-    <main className="min-h-screen flex items-center justify-center py-6 px-3 bg-gray-100">
+    <main
+      className="
+        relative
+        isolate
+        min-h-screen
+        w-full
+        flex
+        items-center
+        justify-center
+        overflow-x-hidden
+        bg-slate-950
+        px-3
+        py-6
+      "
+    >
 
-      {/* PROFILE CARD */}
+      {/* ======================================
+          FULL-SCREEN BACKGROUND VIDEO
+          OUTSIDE THE WHITE PROFILE CARD
+      ====================================== */}
 
-      <div className="w-full max-w-[360px] bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200">
+      <BackgroundVideo />
 
-        {/* COVER */}
+      {/* ======================================
+          WHITE PROFILE CARD
+      ====================================== */}
+
+      <div
+        className="
+          relative
+          z-10
+          w-full
+          max-w-[360px]
+          bg-white
+          rounded-3xl
+          shadow-2xl
+          overflow-hidden
+          border
+          border-slate-200
+        "
+      >
+
+        {/* ==================================
+            COVER IMAGE
+        ================================== */}
 
         <div className="relative h-40 bg-gradient-to-br from-[#252d65] to-[#5965ad]">
 
@@ -233,6 +360,7 @@ export default function PublicProfilePage() {
           {/* AVATAR */}
 
           <div className="absolute -bottom-10 left-6">
+
             {profile.photoUrl ? (
               <img
                 src={imageUrl(profile.photoUrl)}
@@ -244,10 +372,13 @@ export default function PublicProfilePage() {
                 {profile.fullName.charAt(0).toUpperCase()}
               </div>
             )}
+
           </div>
         </div>
 
-        {/* CONTENT */}
+        {/* ==================================
+            PROFILE CONTENT
+        ================================== */}
 
         <div className="pt-12 px-6 pb-6">
 
@@ -285,7 +416,9 @@ export default function PublicProfilePage() {
             </p>
           )}
 
-          {/* CONTACT ICONS */}
+          {/* ==================================
+              CONTACT ICONS
+          ================================== */}
 
           <div className="flex justify-center gap-3 mt-4">
 
@@ -331,7 +464,9 @@ export default function PublicProfilePage() {
 
           </div>
 
-          {/* SAVE CONTACT */}
+          {/* ==================================
+              SAVE CONTACT
+          ================================== */}
 
           <div className="mt-5">
 
@@ -344,7 +479,9 @@ export default function PublicProfilePage() {
 
           </div>
 
-          {/* SOCIAL ICONS */}
+          {/* ==================================
+              SOCIAL MEDIA ICONS
+          ================================== */}
 
           {profile.socialLinks.length > 0 && (
             <div className="flex justify-between gap-2 mt-5">
@@ -371,7 +508,9 @@ export default function PublicProfilePage() {
             </div>
           )}
 
-          {/* QR CODE - EXISTING FEATURE */}
+          {/* ==================================
+              QR CODE
+          ================================== */}
 
           <div className="mt-5 rounded-2xl bg-[#F5F6FF] p-4">
 
@@ -411,13 +550,16 @@ export default function PublicProfilePage() {
             </div>
           </div>
 
-          {/* SHARE PROFILE */}
+          {/* ==================================
+              SHARE PROFILE
+          ================================== */}
 
           <button
             onClick={shareProfile}
             className="w-full mt-5 rounded-full border border-[#393F86] text-[#393F86] hover:bg-[#E8EAFF] transition text-sm font-medium py-2.5 flex items-center justify-center gap-2"
           >
             <FaShareNodes />
+
             {copied ? "Link Copied!" : "Share Profile"}
           </button>
 
